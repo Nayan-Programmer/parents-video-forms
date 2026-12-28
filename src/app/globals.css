@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #0a1838;
+  --color-navy-900: #10234c;
+  --color-navy-800: #182f62;
+  --color-navy-700: #214182;
+  --color-navy-500: #4a68a8;
+  --color-navy-200: #c3cfe8;
+  --color-navy-100: #e2e9f6;
+  --color-navy-50: #f3f6fc;
+
+  --color-gold-600: #8a6314;
+  --color-gold-500: #c0922f;
+  --color-gold-300: #e6c878;
+  --color-gold-100: #faf1da;
+
+  --color-ink: #16213a;
+  --color-quiet: #56617b;
+  --color-line: #d8e0ef;
+
+  --color-good: #17714a;
+  --color-good-soft: #e3f4ec;
+  --color-bad: #b02a21;
+  --color-bad-soft: #fcebe9;
+
+  --animate-stamp: stamp 480ms cubic-bezier(0.2, 1.4, 0.4, 1) 150ms both;
+  --animate-lift: lift 900ms ease-in-out infinite alternate;
+  --animate-pulse-bar: pulse-bar 1.4s ease-in-out infinite;
+
+  @keyframes stamp {
+    from { opacity: 0; transform: scale(1.9) rotate(-24deg); }
+    to { opacity: 1; transform: scale(1) rotate(-8deg); }
+  }
+  @keyframes lift {
+    from { transform: translateY(3px); }
+    to { transform: translateY(-5px); }
+  }
+  @keyframes pulse-bar {
+    50% { opacity: 0.55; }
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-navy-50 font-sans text-[1.0625rem] leading-normal text-ink antialiased; }
+  h1, h2, h3 { @apply font-semibold text-navy-900; font-stretch: 112%; text-wrap: balance; }
+  button, summary, [role="button"], label[for], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
+  ::selection { background: var(--color-gold-300); }
+}
+
+@layer components {
+  .field {
+    @apply block h-12 w-full rounded-lg border border-navy-200 bg-white px-3.5 text-ink transition-colors
+      placeholder:text-quiet/70 hover:border-navy-500 focus:border-navy-700 focus:outline-none
+      focus:ring-3 focus:ring-navy-100 aria-invalid:border-bad aria-invalid:ring-bad-soft;
+  }
+  .field-sm { @apply h-10 text-base; }
+  textarea.field { @apply h-auto py-2.5; }
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 font-semibold
+      transition-colors disabled:opacity-60;
+  }
+  .btn-sm { @apply h-10 px-4 text-base; }
+  .btn-primary { @apply bg-navy-900 text-white hover:bg-navy-700; }
+  .btn-secondary { @apply border border-navy-200 bg-white text-navy-900 hover:border-navy-500 hover:bg-navy-50; }
+  .btn-danger { @apply bg-bad text-white hover:bg-bad/90; }
+  .btn-ghost { @apply text-navy-700 hover:bg-navy-100; }
+  .panel { @apply rounded-2xl border border-line bg-white; }
+}
+
+/* The acknowledgement slip's torn edge */
+.perforated {
+  --r: 9px;
+  mask: radial-gradient(circle at 50% 100%, #0000 calc(var(--r) - 0.5px), #000 var(--r)) 0 100% / 30px 51% repeat-x,
+    linear-gradient(#000 0 0) top / 100% 50% no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
